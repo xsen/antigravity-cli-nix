@@ -3,7 +3,7 @@ set -euo pipefail
 
 # 1. Fetch the latest version and build ID from the official manifest
 echo "Fetching latest version from manifest..."
-MANIFEST_JSON=$(curl -fsSL "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json")
+MANIFEST_JSON=$(curl -fsSL "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64_musl.json")
 URL=$(echo "$MANIFEST_JSON" | jq -r '.url')
 
 # Extract the version string (e.g., "1.0.11-6118976565149696")
@@ -16,8 +16,8 @@ echo "Latest found version: $VERSION (Build: $BUILD_ID)"
 
 # Map Nix platforms to Google Storage paths
 declare -A PLATFORMS=(
-  ["x86_64-linux"]="linux-x64/cli_linux_x64.tar.gz"
-  ["aarch64-linux"]="linux-arm/cli_linux_arm64.tar.gz"
+  ["x86_64-linux"]="linux-x64-musl/cli_linux_x64_musl.tar.gz"
+  ["aarch64-linux"]="linux-arm-musl/cli_linux_arm64_musl.tar.gz"
   ["aarch64-darwin"]="darwin-arm/cli_mac_arm64.tar.gz"
   ["x86_64-darwin"]="darwin-x64/cli_mac_x64.tar.gz"
 )

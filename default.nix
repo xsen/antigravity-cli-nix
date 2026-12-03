@@ -8,18 +8,32 @@
 
 let
   metadata = builtins.fromJSON (builtins.readFile ./meta.json);
-  
+
   version = metadata.version;
   build_id = metadata.build_id;
 
   # URL pattern for Google Storage
-  metaToUrl = platform: "https://storage.googleapis.com/antigravity-public/antigravity-cli/${version}-${build_id}/${platform}";
+  metaToUrl =
+    platform:
+    "https://storage.googleapis.com/antigravity-public/antigravity-cli/${version}-${build_id}/${platform}";
 
   sourceData = {
-    "x86_64-linux"   = { path = "linux-x64/cli_linux_x64.tar.gz"; hash = metadata.hashes."x86_64-linux"; };
-    "aarch64-linux"  = { path = "linux-arm/cli_linux_arm64.tar.gz"; hash = metadata.hashes."aarch64-linux"; };
-    "aarch64-darwin" = { path = "darwin-arm/cli_mac_arm64.tar.gz"; hash = metadata.hashes."aarch64-darwin"; };
-    "x86_64-darwin"  = { path = "darwin-x64/cli_mac_x64.tar.gz"; hash = metadata.hashes."x86_64-darwin"; };
+    "x86_64-linux" = {
+      path = "linux-x64-musl/cli_linux_x64_musl.tar.gz";
+      hash = metadata.hashes."x86_64-linux";
+    };
+    "aarch64-linux" = {
+      path = "linux-arm-musl/cli_linux_arm64_musl.tar.gz";
+      hash = metadata.hashes."aarch64-linux";
+    };
+    "aarch64-darwin" = {
+      path = "darwin-arm/cli_mac_arm64.tar.gz";
+      hash = metadata.hashes."aarch64-darwin";
+    };
+    "x86_64-darwin" = {
+      path = "darwin-x64/cli_mac_x64.tar.gz";
+      hash = metadata.hashes."x86_64-darwin";
+    };
   };
 
   sources = lib.mapAttrs (
