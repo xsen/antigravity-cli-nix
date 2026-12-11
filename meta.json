@@ -1,10 +1,10 @@
 {
-  "version": "1.5.28",
-  "build_id": "5974023193100288",
+  "version": "1.5.29",
+  "build_id": "4984632496750592",
   "hashes": {
-    "x86_64-linux": "sha256-abwZAd/l3Qy2PsIQyPGhNlTu+SZHeTH+BBaOnsWrjgM=",
-    "aarch64-linux": "sha256-bk2+5mtIw1XjQH09bNSFSztv1/fPDC10YX3qu9Uj3cg=",
-    "aarch64-darwin": "sha256-KrDZHHegDB7kwOKrVi4c9QmhHEnqgB6d8J4uazvq+oA=",
-    "x86_64-darwin": "sha256-9pv/W+IE5zuQbrcua3ZIVAfVY1FAsNYuseBPvt8xg5I="
+    "x86_64-linux": "sha256-9KcWjRbXOrLCeTwp3Tv2yxEx5yJ/oMraQ4gIDhS46PE=",
+    "aarch64-linux": "sha256-7kq3TWQaCFcbN4V1InwfJJNJhiyCVRVTDmxbv7q29kc=",
+    "aarch64-darwin": "sha256-WwY91Rzj+Dt3+A2vzfuB1jwhenAE/31VOvy7JM5Rc7c=",
+    "x86_64-darwin": "sha256-liaaJtDb1F8twUnTK9r+ynq+4+c5E6jaYfHatSLQyT0="
   }
 }
